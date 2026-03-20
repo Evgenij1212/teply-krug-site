@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Теплый круг</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      margin: 0;
+      background: linear-gradient(120deg, #e6f4ea, #f0f7ff);
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(135deg, #4CAF50, #66bb6a);
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 30px auto;
+      padding: 25px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    h2 {
+      color: #4CAF50;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+
+    .card {
+      background: #f9fbfa;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 10px 0;
+    }
+
+    button {
+      background: linear-gradient(135deg, #4CAF50, #43a047);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    form {
+      display: none;
+      margin-top: 20px;
+      animation: fadeIn 0.4s ease;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    textarea {
+      min-height: 100px;
+    }
+
+    .success {
+      color: green;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Теплый круг</h1>
+  <p>Центр взаимной поддержки и заботы</p>
+</header>
+
+<div class="container">
+  <h2>О нас</h2>
+  <p>
+    «Теплый круг» — это пространство поддержки, где каждый человек может получить внимание, участие и помощь.
+    Мы объединяем людей, готовых поддержать друг друга в сложные периоды жизни и создать атмосферу заботы и уважения.
+  </p>
+
+  <div class="card">🤝 Поддержка и участие</div>
+  <div class="card">❤️ Забота и внимание</div>
+  <div class="card">🌱 Возможность изменить ситуацию к лучшему</div>
+
+  <button id="openFormBtn">Оставить заявку</button>
+
+  <form id="helpForm">
+    <h2>Заявка на поддержку</h2>
+
+    <input type="text" id="name" name="name" placeholder="Ваше имя" required>
+    <input type="tel" id="phone" name="phone" placeholder="Телефон" required>
+    <textarea id="message" name="message" placeholder="Расскажите, чем мы можем помочь" required></textarea>
+
+    <button type="submit">Отправить</button>
+  </form>
+
+  <div id="successMessage" class="success"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    emailjs.init("3EqQflzL9YiB3cGNR");
+
+    const form = document.getElementById("helpForm");
+    const btn = document.getElementById("openFormBtn");
+
+    btn.addEventListener("click", function() {
+      form.style.display = "block";
+    });
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      // Используем sendForm, теперь с name у полей
+      emailjs.sendForm("service_i9hoy5q", "template_rd094cs", form)
+        .then(function(response) {
+          form.reset();
+          document.getElementById("successMessage").innerText = "Заявка отправлена 💚";
+        })
+        .catch(function(error) {
+          document.getElementById("successMessage").innerText = "Ошибка отправки 😢. Проверьте настройки EmailJS и разрешения Gmail.";
+          console.error("EmailJS error:", error);
+        });
+    });
+
+  });
+</script>
+
+</body>
+</html>
