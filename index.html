@@ -3,31 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <title>Теплый круг</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
 body{margin:0;font-family:'Segoe UI',sans-serif;color:#333;background:#f4f7fb}
 
-.hero{background:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac') center/cover no-repeat;height:60vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative}
-.overlay{background:rgba(0,0,0,.5);position:absolute;top:0;left:0;width:100%;height:100%}
-.hero-content{position:relative;z-index:2;color:#fff}
-.hero h1{font-size:42px;margin:0}
-.hero p{opacity:.9}
+/* Hero */
+.hero{background:url('https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg') center/cover no-repeat;height:50vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative}
+.overlay{background:rgba(0,0,0,.4);position:absolute;top:0;left:0;width:100%;height:100%}
+.hero-content{position:relative;z-index:2;color:#fff;padding:0 10px}
+.hero h1{font-size:36px;margin:0}
+.hero p{opacity:.95;font-size:16px}
 
-.telegram{background:#0088cc;padding:12px 20px;border-radius:8px;color:#fff;text-decoration:none;display:inline-block;margin-top:15px}
+.container{max-width:1000px;margin:20px auto;padding:20px;background: rgba(255,255,255,0.85);border-radius:15px;box-shadow:0 10px 25px rgba(0,0,0,.05)}
 
-.container{max-width:1000px;margin:30px auto;padding:30px;background:#fff;border-radius:15px;box-shadow:0 10px 25px rgba(0,0,0,.05)}
+h2{color:#4CAF50;margin-bottom:10px}
 
-h2{color:#4CAF50}
+.counter{font-size:18px;margin-bottom:20px;text-align:right;color:#666}
 
-.counter{font-size:20px;margin-bottom:20px;text-align:right;color:#666}
-
-button{background:#4CAF50;color:#fff;border:none;padding:12px;border-radius:8px;cursor:pointer}
+button{background:#4CAF50;color:#fff;border:none;padding:12px;border-radius:8px;cursor:pointer;transition:0.3s}
+button:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,0.1)}
 
 form{display:none;margin-top:20px}
-input,textarea,select{width:100%;padding:10px;margin:10px 0;border-radius:6px;border:1px solid #ccc}
-
+input,textarea,select{width:100%;padding:12px;margin:10px 0;border-radius:6px;border:1px solid #ccc;font-size:16px}
 .success{color:green;margin-top:10px}
 
 footer{text-align:center;color:#777;padding:20px}
+
+/* Мобильная адаптация */
+@media (max-width: 768px) {
+  .hero{height:40vh}
+  .hero h1{font-size:28px}
+  .hero p{font-size:14px}
+  .container{padding:15px;margin:10px}
+  button{width:100%;font-size:18px}
+  input,textarea,select{font-size:16px;padding:10px}
+}
 </style>
 </head>
 <body>
@@ -37,17 +47,15 @@ footer{text-align:center;color:#777;padding:20px}
 <div class="hero-content">
 <h1>Теплый круг</h1>
 <p>Помогаем людям находить поддержку</p>
-<a class="telegram" href="https://t.me/your_username" target="_blank">Написать в Telegram</a>
+<a href="https://t.me/helping_people_12" target="_blank"><button style="background:#0088cc;margin-top:10px;">Написать в Telegram</button></a>
 </div>
 </div>
 
 <div class="container">
-
 <div class="counter">Помогли людям: <span id="count">0</span> ❤️</div>
 
 <h2>Получить помощь</h2>
 <button id="helpBtn">Оставить заявку</button>
-
 <form id="helpForm">
 <input type="text" name="name" placeholder="Имя" required>
 <input type="tel" name="phone" placeholder="Телефон" required>
@@ -55,12 +63,10 @@ footer{text-align:center;color:#777;padding:20px}
 <textarea name="message" placeholder="Опишите ситуацию" required></textarea>
 <button type="submit">Отправить</button>
 </form>
-
 <div id="helpSuccess" class="success"></div>
 
 <h2>Стать волонтером</h2>
 <button id="volBtn">Хочу помочь</button>
-
 <form id="volForm">
 <input type="text" name="name" placeholder="Имя" required>
 <input type="tel" name="phone" placeholder="Телефон" required>
@@ -68,7 +74,6 @@ footer{text-align:center;color:#777;padding:20px}
 <textarea name="message" placeholder="Чем можете помочь" required></textarea>
 <button type="submit">Отправить</button>
 </form>
-
 <div id="volSuccess" class="success"></div>
 
 </div>
@@ -78,7 +83,6 @@ footer{text-align:center;color:#777;padding:20px}
 <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
 <script>
 document.addEventListener("DOMContentLoaded", function(){
-
 emailjs.init("3EqQflzL9YiB3cGNR");
 
 const helpForm = document.getElementById("helpForm");
@@ -87,14 +91,12 @@ const helpBtn = document.getElementById("helpBtn");
 const volBtn = document.getElementById("volBtn");
 const countEl = document.getElementById("count");
 
-// загрузка счетчика
 let savedCount = localStorage.getItem("helpCount");
 if(savedCount){ countEl.innerText = savedCount; }
 
 helpBtn.onclick = () => helpForm.style.display = 'block';
 volBtn.onclick = () => volForm.style.display = 'block';
 
-// авто город
 fetch('https://ipapi.co/json/')
 .then(res=>res.json())
 .then(data=>{
@@ -117,19 +119,27 @@ countEl.innerText = current;
 localStorage.setItem("helpCount", current);
 }
 
+function sendToTelegram(text){
+  const token = "ВСТАВЬ_СЮДА_ТОКЕН";
+  const chat_id = "ВСТАВЬ_СЮДА_CHAT_ID";
+  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({chat_id: chat_id, text: text})
+  });
+}
+
 function handle(form, successId){
 form.addEventListener('submit', function(e){
 e.preventDefault();
-
 const data = Object.fromEntries(new FormData(form));
-
 saveLocal(data);
-
 emailjs.send("service_i9hoy5q", "template_rd094cs", data)
 .then(()=>{
 form.reset();
 document.getElementById(successId).innerText = "Отправлено 💚";
 incrementCounter();
+sendToTelegram(`Новая заявка:\nИмя: ${data.name}\nТелефон: ${data.phone}\nГород: ${data.city}\nСообщение: ${data.message}`);
 })
 .catch((error)=>{
 document.getElementById(successId).innerText = "Ошибка 😢";
@@ -140,7 +150,6 @@ console.error(error);
 
 handle(helpForm, 'helpSuccess');
 handle(volForm, 'volSuccess');
-
 });
 </script>
 
