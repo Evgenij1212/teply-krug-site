@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Теплый круг</title>
+<style>
+body{margin:0;font-family:'Segoe UI',sans-serif;color:#333;background:#f4f7fb}
+
+.hero{background:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac') center/cover no-repeat;height:60vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative}
+.overlay{background:rgba(0,0,0,.5);position:absolute;top:0;left:0;width:100%;height:100%}
+.hero-content{position:relative;z-index:2;color:#fff}
+.hero h1{font-size:42px;margin:0}
+.hero p{opacity:.9}
+
+.telegram{background:#0088cc;padding:12px 20px;border-radius:8px;color:#fff;text-decoration:none;display:inline-block;margin-top:15px}
+
+.container{max-width:1000px;margin:30px auto;padding:30px;background:#fff;border-radius:15px;box-shadow:0 10px 25px rgba(0,0,0,.05)}
+
+h2{color:#4CAF50}
+
+.counter{font-size:20px;margin-bottom:20px;text-align:right;color:#666}
+
+button{background:#4CAF50;color:#fff;border:none;padding:12px;border-radius:8px;cursor:pointer}
+
+form{display:none;margin-top:20px}
+input,textarea,select{width:100%;padding:10px;margin:10px 0;border-radius:6px;border:1px solid #ccc}
+
+.success{color:green;margin-top:10px}
+
+footer{text-align:center;color:#777;padding:20px}
+</style>
+</head>
+<body>
+
+<div class="hero">
+<div class="overlay"></div>
+<div class="hero-content">
+<h1>Теплый круг</h1>
+<p>Помогаем людям находить поддержку</p>
+<a class="telegram" href="https://t.me/your_username" target="_blank">Написать в Telegram</a>
+</div>
+</div>
+
+<div class="container">
+
+<div class="counter">Помогли людям: <span id="count">0</span> ❤️</div>
+
+<h2>Получить помощь</h2>
+<button id="helpBtn">Оставить заявку</button>
+
+<form id="helpForm">
+<input type="text" name="name" placeholder="Имя" required>
+<input type="tel" name="phone" placeholder="Телефон" required>
+<input type="text" id="city" name="city" placeholder="Город" required>
+<textarea name="message" placeholder="Опишите ситуацию" required></textarea>
+<button type="submit">Отправить</button>
+</form>
+
+<div id="helpSuccess" class="success"></div>
+
+<h2>Стать волонтером</h2>
+<button id="volBtn">Хочу помочь</button>
+
+<form id="volForm">
+<input type="text" name="name" placeholder="Имя" required>
+<input type="tel" name="phone" placeholder="Телефон" required>
+<input type="text" name="city" placeholder="Город" required>
+<textarea name="message" placeholder="Чем можете помочь" required></textarea>
+<button type="submit">Отправить</button>
+</form>
+
+<div id="volSuccess" class="success"></div>
+
+</div>
+
+<footer>© 2026 Теплый круг</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+emailjs.init("3EqQflzL9YiB3cGNR");
+
+const helpForm = document.getElementById("helpForm");
+const volForm = document.getElementById("volForm");
+const helpBtn = document.getElementById("helpBtn");
+const volBtn = document.getElementById("volBtn");
+const countEl = document.getElementById("count");
+
+// загрузка счетчика
+let savedCount = localStorage.getItem("helpCount");
+if(savedCount){ countEl.innerText = savedCount; }
+
+helpBtn.onclick = () => helpForm.style.display = 'block';
+volBtn.onclick = () => volForm.style.display = 'block';
+
+// авто город
+fetch('https://ipapi.co/json/')
+.then(res=>res.json())
+.then(data=>{
+if(data && data.city){
+document.getElementById('city').value = data.city;
+}
+})
+.catch(()=>{});
+
+function saveLocal(data){
+let arr = JSON.parse(localStorage.getItem('apps') || '[]');
+arr.push(data);
+localStorage.setItem('apps', JSON.stringify(arr));
+}
+
+function incrementCounter(){
+let current = parseInt(countEl.innerText) || 0;
+current++;
+countEl.innerText = current;
+localStorage.setItem("helpCount", current);
+}
+
+function handle(form, successId){
+form.addEventListener('submit', function(e){
+e.preventDefault();
+
+const data = Object.fromEntries(new FormData(form));
+
+saveLocal(data);
+
+emailjs.send("service_i9hoy5q", "template_rd094cs", data)
+.then(()=>{
+form.reset();
+document.getElementById(successId).innerText = "Отправлено 💚";
+incrementCounter();
+})
+.catch((error)=>{
+document.getElementById(successId).innerText = "Ошибка 😢";
+console.error(error);
+});
+});
+}
+
+handle(helpForm, 'helpSuccess');
+handle(volForm, 'volSuccess');
+
+});
+</script>
+
+</body>
+</html>
